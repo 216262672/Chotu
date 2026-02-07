@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Valentine 💖</title>
+
+<style>
+body{
+    margin:0;
+    height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    background:linear-gradient(135deg,#ff4d6d,#ff9aa2);
+    font-family:Arial, sans-serif;
+    overflow:hidden;
+}
+
+.card{
+    width:320px;
+    height:260px;
+    padding:20px;
+    background:#fff;
+    border-radius:20px;
+    text-align:center;
+    position:relative;
+    box-shadow:0 10px 25px rgba(0,0,0,0.3);
+}
+
+h1{
+    color:#ff4d6d;
+    margin-bottom:10px;
+}
+
+p{
+    font-size:18px;
+    margin-bottom:80px;
+}
+
+/* YES button */
+#yes{
+    padding:8px 20px;
+    font-size:16px;
+    border:none;
+    border-radius:10px;
+    background:#ff4d6d;
+    color:white;
+    cursor:pointer;
+    position:absolute;
+    left:40px;
+    bottom:20px;
+}
+
+/* NO button (extra small 😜) */
+#no{
+    padding:3px 8px;          /* 👈 बहुत छोटा */
+    font-size:11px;           /* 👈 text भी छोटा */
+    border:none;
+    border-radius:6px;
+    background:#bbb;
+    color:black;
+    cursor:pointer;
+    position:absolute;
+    right:40px;
+    bottom:25px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="card" id="card">
+    <h1>Vanshu ❤️</h1>
+    <p>Will you be my Valentine?</p>
+
+    <button id="yes" onclick="yesClick()">YES</button>
+    <button id="no" onmouseover="moveNo()" onclick="moveNo()">no</button>
+</div>
+
+<script>
+function moveNo(){
+    const noBtn = document.getElementById("no");
+    const card = document.getElementById("card");
+
+    const maxX = card.clientWidth - noBtn.offsetWidth - 5;
+    const maxY = card.clientHeight - noBtn.offsetHeight - 5;
+
+    const x = Math.random() * maxX;
+    const y = Math.random() * maxY;
+
+    noBtn.style.left = x + "px";
+    noBtn.style.top = y + "px";
+}
+
+/* ❤️ Hearts + Fireworks ending */
+function yesClick(){
+    document.body.innerHTML = `
+    <div style="
+        height:100vh;
+        width:100%;
+        display:flex;
+        justify-content:center;
+        align-items:center;
+        background:black;
+        overflow:hidden;
+        color:white;
+        font-family:Arial;
+        text-align:center;
+    ">
+        <div>
+            <h1 style="color:#ff4d6d;">Yesssss 😍❤️</h1>
+            <h2>Vanshu, you are my Valentine 💖</h2>
+            <p>My heart just did fireworks for you 🎆✨</p>
+        </div>
+    </div>
+    `;
+
+    for(let i=0;i<40;i++){
+        let heart = document.createElement("div");
+        heart.innerHTML = "❤️";
+        heart.style.position = "fixed";
+        heart.style.left = Math.random()*100 + "vw";
+        heart.style.bottom = "-20px";
+        heart.style.fontSize = (20 + Math.random()*20) + "px";
+        heart.style.animation = "floatUp 4s linear infinite";
+        document.body.appendChild(heart);
+    }
+}
+
+const style = document.createElement("style");
+style.innerHTML = `
+@keyframes floatUp{
+    0%{transform:translateY(0); opacity:1;}
+    100%{transform:translateY(-110vh); opacity:0;}
+}`;
+document.head.appendChild(style);
+</script>
+
+</body>
+</html>
